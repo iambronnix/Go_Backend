@@ -7,12 +7,14 @@ func Test_getNews(t *testing.T) {
 		name string // description of this test case
 		// Named input parameters for target function.
 		url <-chan string
+		response <-chan string
 	}{
 		// TODO: Add test cases.
+		
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			getNews(t.Context(), tt.url,tt.url)
+			getNews(t.Context(), tt.url,tt.response)
 		})
 	}
 }
