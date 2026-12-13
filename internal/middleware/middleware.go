@@ -1,15 +1,15 @@
 package middleware
 
-import(
-"net/http"
-"backend/internal/table/create"
-"backend/internal/table/delete"
-"backend/internal/table/drop"
-crtusr "backend/internal/user/create"
-dltusr "backend/internal/user/delete"
-rtvusr "backend/internal/user/retrieve"
-uptusr "backend/internal/user/update"
-rtvUsrs "backend/internal/users/retrieve"
+import (
+	"backend/internal/table/create"
+	"backend/internal/table/delete"
+	"backend/internal/table/drop"
+	crtusr "backend/internal/user/create"
+	dltusr "backend/internal/user/delete"
+	rtvusr "backend/internal/user/retrieve"
+	uptusr "backend/internal/user/update"
+	rtvUsrs "backend/internal/users/retrieve"
+	"net/http"
 )
 
 

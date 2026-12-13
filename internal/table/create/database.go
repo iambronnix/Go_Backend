@@ -1,8 +1,8 @@
 package create
 
 import (
-	"database/sql"
 	db "backend/internal/common"
+	"database/sql"
 )
 
 func NewTable()(error, sql.Result){//changed oids
