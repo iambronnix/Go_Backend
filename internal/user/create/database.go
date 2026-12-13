@@ -12,6 +12,7 @@ type User struct{
 }
 
 //inserts new user into the db
+
 func (usr User)InsertUser()(error,sql.Result){
     mydb,error := common.Config()
     if error != nil{
