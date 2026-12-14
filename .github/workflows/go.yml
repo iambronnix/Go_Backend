@@ -1,5 +1,5 @@
 #This workflow will cache your dependencies 
-# and build your project
+# and build your projectCommit 
 name: Go CI on Commit
 
 on:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
       
       - name: Set up Go
         uses: actions/setup-go@v4
@@ -29,7 +29,8 @@ jobs:
             ${{ runner.os }}-go-
             
       - name: Get dependencies
-        run: go mod init go.mod 
+        run: go mod init go.mod
         
       - name: Test
         run: go test -v ./...
+     
