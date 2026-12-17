@@ -1,12 +1,15 @@
 package cli
 
 import (
+	mdw "backend/internal/middleware"
+
+	"crypto/tls"
+
 	"fmt"
 	"io"
 	"log"
 	"net"
 	"net/http"
-	mdw "backend/internal/middleware"
 	"sort"
 	"strings"
 	"time"
@@ -67,6 +70,9 @@ func Server(){
 		Addr: "localhost:8443",
 		Handler: DefaultHandler(),
 		ReadHeaderTimeout: time.Minute,
+		TLSConfig: &tls.Config{
+			Certificates: []tls.Certificate{mdw.LoadCertificate()},
+		},
 	}
 	fmt.Println(srv.Addr)
 
@@ -78,7 +84,7 @@ func Server(){
 	Addr <- srv.Addr
 	close(Addr)
 	for {
-		err := srv.ServeTLS(l,"Add-certfile","Add-keyfile")
+		err := srv.ServeTLS(l,"server.crt","server.key")
 		if err != nil{
 			log.Fatal(err)
 		}
