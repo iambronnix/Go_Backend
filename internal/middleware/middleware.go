@@ -20,6 +20,30 @@ import (
 	"os"
 	"time"
 )
+func Authenticate(next http.HandlerFunc)http.HandlerFunc{
+	return func(w http.ResponseWriter, r *http.Request) {
+		//simulate authentication
+		isAuthenticated := true
+		if !isAuthenticated {
+			http.Error(w, "Unauthorised", http.StatusBadRequest)
+			return 
+		}
+
+		next.ServeHTTP(w,r)
+	}
+}
+
+func Authorize(role string, next http.HandlerFunc)http.HandlerFunc{
+	return func(w http.ResponseWriter, r *http.Request) {
+		//simulate authorization based on role
+		isAuthorised := role == "admin"
+		if !isAuthorised {
+			http.Error(w, "forbidden", http.StatusForbidden)
+			return 
+		}
+		next.ServeHTTP(w,r)
+	}
+}
 
 //first tries to load the ssl cert and key files from the disk,
 // f they don't exist, it calls the generateCertificate() to generate a new self-signed certificate and save to the disk
