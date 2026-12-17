@@ -1,0 +1,12 @@
+#file: createOrder.yaml
+
+CreateOrderSchema:
+  type: object
+  required:
+    - order
+  properties:
+      order:
+        type: array
+        Items:
+          $ref:'#/cmd/docs/orderItemSchema'
+        
