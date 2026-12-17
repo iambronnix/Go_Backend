@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"io"
 	"log"
-	"net"
 	"net/http"
 	"sort"
 	"strings"
@@ -77,19 +76,8 @@ func Server(){
 	}
 	fmt.Println(srv.Addr)
 
-	l, err := net.Listen("tcp", srv.Addr)
-	if err != nil{
-		log.Println(err)
-		return
+	if err := srv.ListenAndServeTLS("","");err != nil{
+		log.Fatal(err)
 	}
-	Addr <- srv.Addr
-	close(Addr)
-	for {
-		err := srv.ServeTLS(l,"","")
-		if err != nil{
-			log.Fatal(err)
-		}
- }
-
 
 }
