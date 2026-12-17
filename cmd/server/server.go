@@ -84,7 +84,7 @@ func Server(){
 	Addr <- srv.Addr
 	close(Addr)
 	for {
-		err := srv.ServeTLS(l,"server.crt","server.key")
+		err := srv.ServeTLS(l,"","")
 		if err != nil{
 			log.Fatal(err)
 		}
