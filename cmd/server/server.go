@@ -67,7 +67,7 @@ func DefaultHandler() http.Handler{
 func Server(){
 	
 	srv := &http.Server{
-		Addr: "localhost:8443",
+		Addr: ":8443",
 		Handler: DefaultHandler(),
 		ReadHeaderTimeout: time.Minute,
 		TLSConfig: &tls.Config{
