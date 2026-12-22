@@ -57,10 +57,10 @@ func (h Methods) allowedMethods()string{
 //note that user authentication and authorisation is simulated here
 func DefaultHandler() http.Handler{
 	return Methods{
-		http.MethodGet: mdw.Authenticate(mdw.GetUrlInspector().ServeHTTP),
-		http.MethodPost:mdw.Authenticate(mdw.PostUrlInspector().ServeHTTP),
-        http.MethodPut:mdw.Authenticate(mdw.Authorize("user",mdw.PutUrlInspector().ServeHTTP)) ,    
-        http.MethodDelete:mdw.Authenticate(mdw.Authorize("admin",mdw.DeleteUrlInspector().ServeHTTP)),
+		http.MethodGet: mdw.Authenticate(mdw.GET().ServeHTTP),
+		http.MethodPost:mdw.Authenticate(mdw.POST().ServeHTTP),
+        http.MethodPut:mdw.Authenticate(mdw.Authorize("user",mdw.PUT().ServeHTTP)) ,    
+        http.MethodDelete:mdw.Authenticate(mdw.Authorize("admin",mdw.DELETE().ServeHTTP)),
 	}
 }
 
