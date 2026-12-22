@@ -15,7 +15,7 @@ func TestGetUrlInspector(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := middleware.GetUrlInspector()
+			got := middleware.GET()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
 				t.Errorf("GetUrlInspector() = %v, want %v", got, tt.want)
@@ -33,7 +33,7 @@ func TestPostUrlInspector(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := middleware.PostUrlInspector()
+			got := middleware.POST()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
 				t.Errorf("PostUrlInspector() = %v, want %v", got, tt.want)
@@ -51,7 +51,7 @@ func TestPutUrlInspector(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := middleware.PutUrlInspector()
+			got := middleware.PUT()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
 				t.Errorf("PutUrlInspector() = %v, want %v", got, tt.want)
@@ -69,7 +69,7 @@ func TestDeleteUrlInspector(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := middleware.DeleteUrlInspector()
+			got := middleware.DELETE()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
 				t.Errorf("DeleteUrlInspector() = %v, want %v", got, tt.want)

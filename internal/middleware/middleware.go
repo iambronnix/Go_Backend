@@ -6,9 +6,18 @@ import (
 	"backend/internal/table/drop"
 	crtusr "backend/internal/user/create"
 	dltusr "backend/internal/user/delete"
-	rtvusr "backend/internal/user/retrieve"
-	uptusr "backend/internal/user/update"
-	rtvUsrs "backend/internal/users/retrieve"
+	gtusrs "backend/internal/user/retrieve"
+	aptusr "backend/internal/user/update"
+	gtusr "backend/internal/user/retrieve/id"
+	crtOrd "backend/internal/order/create"
+	dltOrd "backend/internal/order/delete"
+    gtOrd  "backend/internal/order/retrieve/id"
+    gtOrds "backend/internal/order/retrieve"
+	aptOrd "backend/internal/order/update"
+    crtPy "backend/internal/payments/create"
+	dltPy "backend/internal/payments/delete"
+	gtPy  "backend/internal/payments/retrieve"
+	aptPy "backend/internal/payments/update"
 	"crypto/rand"
 	"crypto/rsa"
 	"crypto/tls"
@@ -106,48 +115,79 @@ func generateCertficate()(tls.Certificate, error){
 }
 
 
-
-func GetUrlInspector()http.Handler{
+//route get requests to handlers
+func GET()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		urlPath := r.URL.Path
 
 		switch urlPath{
-			case "/users":
 			//handle endpoint 1
-			rtvUsrs.Handler().ServeHTTP(w,r)		       
+			// retrieve user details
+			case "/user/user_id":
+            gtusr.GET()		 
 									
-			//handle endpoint 2	   
-			case "/user/userId":
-	        rtvusr.Handler().ServeHTTP(w,r)		
+			//handle endpoint 2	
+			// retrieve users   
+			case "/users":
+			 gtusrs.GET()
+           
+			//handle endpoint 3
+			// retrieve order by id
+			case "/order/order_id":
+			gtOrd.GET()
+
+			//handle endpoint 4
+			// retrieve list of orders
+			case "/order":
+			gtOrds.GET()
+
+			//handle endpoint 5
+			// retrieve payment
+			case "/payment/get_payment":
+			gtPy.GET()
 			
 			//default handler			
 			default:
 			http.Error(w,"invalid Request",http.StatusBadRequest)
+			
 			return 
 		}
 	})
 }
 
-func PostUrlInspector()http.Handler{
+func POST()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		urlPath := r.URL.Path
 
 		switch urlPath{
-			case "/user":
-			crtusr.Handler().ServeHTTP(w,r)		  
+			//post user_details
+			case "/user/user_details":
+          	  crtusr.POST()
 
 		   //handle endpoint2
-			case "/table/create":
-            create.Handler().ServeHTTP(w,r)		
+		   //post table creation request
+			case "/table/create_table":
+			 create.POST()           	
 				
 			//handle endpoint 3
-			case "/table/delete":
-			delete.Handler().ServeHTTP(w,r)
-              
+			// post table deletion request
+			case "/table/delete_table":
+			delete.DELETE()              
 
 		    //handle endpoint 4
-			case "/table/drop":	
-	        drop.Handler().ServeHTTP(w,r)			
+			//post table drop request
+			case "/table/drop_table":	
+			drop.DROP()	
+			
+           //handle endpoint 5
+           // post order
+            case "/order/order_details":
+            crtOrd.POST() 	
+           
+           //handle endpoint6
+           // post payment
+           case "/payment/post_payment":
+           crtPy.POST()	
 
 			//default handler
 			default:
@@ -157,22 +197,25 @@ func PostUrlInspector()http.Handler{
 	})
 }
 
-func PutUrlInspector()http.Handler{
+func PUT()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		urlPath := r.URL.Path
 
 		switch urlPath{
 			//handle endpoint 1
-			case "/user":
-		    uptusr.Handler().ServeHTTP(w,r)
+			// update user details
+			case "/user/update_user":
+		   aptusr.UPDATE()
 			
 			//handle endpoint 2
-			case "/endpoint2":			
-			w.Write([]byte("/endpoint2"))
+			// update order details
+			case "/order/update_order":			
+			aptOrd.UPDATE()
 
 			//handle endpoint 3
-			case "/endpoint3":
-			w.Write([]byte("/endpoint3"))
+			// update payment
+			case "/payment/update_payment":
+			aptPy.UPDATE()			
 
 			//default handler
 			default:
@@ -182,18 +225,25 @@ func PutUrlInspector()http.Handler{
 	})
 }
 
-func DeleteUrlInspector()http.Handler{
+func DELETE()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		urlPath := r.URL.Path
 
 		switch urlPath{
 			//handle endpoint 1
+			// delete user details
 			case "/user":
-		   dltusr.Handler().ServeHTTP(w,r)
+		   dltusr.DELETE()
 					
 			//handle endpoint 2
-			case "/endpoint2":
-			w.Write([]byte("/endpoint2"))
+			// delete order details
+			case "/order/delete_order":
+			dltOrd.DELETE()
+
+			//handle endpoint 3
+			// delete payment
+			case "payment/delete_payment":
+			dltPy.DELETE()
 			
 			//default handler
 			default:
