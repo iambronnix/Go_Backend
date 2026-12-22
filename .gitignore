@@ -1,0 +1,6 @@
+#Ignore database config file
+*.env
+
+#Ignore server config files
+cmd/cli/server.crt
+cmd/cli/server.key
