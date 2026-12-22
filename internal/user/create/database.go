@@ -11,9 +11,8 @@ type User struct{
 	UserHash string
 }
 
-//inserts new user into the db
-
-func (usr User)InsertUser()(error,sql.Result){
+//database endpoint
+func (usr User)DATABASE()(error,sql.Result){
     mydb,error := common.Config()
     if error != nil{
     return error,nil

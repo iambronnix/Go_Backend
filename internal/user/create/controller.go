@@ -8,7 +8,8 @@ import (
 	
 )
 
-func Handler()http.Handler{
+//post user_details ::json 
+func POST()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		//create an instance of User struct
 		usr := &User{}
@@ -20,7 +21,7 @@ func Handler()http.Handler{
 		}		
 
 		//parse user request struct to database code
-		err,result := usr.InsertUser()
+		err,result := usr.DATABASE()
 		if err != nil{
 			log.Println(err)
 			http.Error(w,http.StatusText(http.StatusInternalServerError),http.StatusInternalServerError)

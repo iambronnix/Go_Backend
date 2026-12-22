@@ -10,8 +10,8 @@ type User struct{
 	UserHash string
 }
 
-
-func (usr User)UpdatetUser()(error,sql.Result){
+//database endpoint
+func (usr User)DATABASE()(error,sql.Result){
     mydb,error := common.Config()
     if error != nil{
     return error,nil

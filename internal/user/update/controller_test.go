@@ -15,7 +15,7 @@ func TestHandler(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := update.Handler()
+			got := update.UPDATE()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
 				t.Errorf("Handler() = %v, want %v", got, tt.want)

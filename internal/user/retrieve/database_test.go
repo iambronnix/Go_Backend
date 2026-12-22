@@ -1,29 +1,27 @@
-package retrieve_test
+package users_test
 
 import(
 	"backend/internal/user/retrieve"
 	"testing"
 )
 
-func TestUser_QueryUser(t *testing.T) {
+func TestQueryUsers(t *testing.T) {
 	tests := []struct {
 		name  string // description of this test case
 		want  error
-		want2 retrieve.Details
+		want2 []users.User
 	}{
 		// TODO: Add test cases.
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			// TODO: construct the receiver type.
-			var usr retrieve.User
-			got, got2 := usr.QueryUser()
+			got, got2 := users.DATABASE()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
-				t.Errorf("QueryUser() = %v, want %v", got, tt.want)
+				t.Errorf("QueryUsers() = %v, want %v", got, tt.want)
 			}
 			if true {
-				t.Errorf("QueryUser() = %v, want %v", got2, tt.want2)
+				t.Errorf("QueryUsers() = %v, want %v", got2, tt.want2)
 			}
 		})
 	}

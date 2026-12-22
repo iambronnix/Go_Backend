@@ -18,7 +18,7 @@ func TestUser_Delete(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			// TODO: construct the receiver type.
 			var usr delete.User
-			got, got2 := usr.Delete()
+			got, got2 := usr.DATABASE()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
 				t.Errorf("Delete() = %v, want %v", got, tt.want)

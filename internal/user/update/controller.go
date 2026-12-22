@@ -6,9 +6,12 @@ import (
 	"net/http"
 )
 
-func Handler()http.Handler{
+//update user details
+func UPDATE()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		//create an instance of User{}
+		//extract user_id
+	   // id := r.PathValue("id")
 		usr := &User{}
 		//decode user request
 		if err := json.NewDecoder(r.Body).Decode(usr);err !=nil{
@@ -17,7 +20,7 @@ func Handler()http.Handler{
 			return 
 		}
 
-		err, result := usr.UpdatetUser()
+		err, result := usr.DATABASE()
 		if err != nil{
 			log.Println(err)
 			http.Error(w,"Internal Server Error",http.StatusInternalServerError)

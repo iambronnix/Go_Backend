@@ -1,44 +1,41 @@
-package retrieve
+package users
 
 import (
 	"log"
-	"backend/internal/common"
-
+	db "backend/internal/common"
 )
+
 type User struct{
-  UserName,
-  UserHash string
+	UserID int
+	UserName,
+	UserHash string
 }
-type Details struct{
-	UserId int
-	UserName string
-}
+var Users []User
 
-
-func (usr User)QueryUser()(error,Details){ 
-	log.SetFlags(log.Llongfile)
-	mydb, error := common.Config()
+//database endpoint
+func DATABASE()(error,[]User){ 
+	mydb, error := db.Config()
 	if error != nil{
 		log.Fatalf("%v",error)
-		return error,Details{}
+		return error,nil
 	}
 	defer mydb.Close()
-
-	//handle cryptographic flow
-	cipherText := common.HashFunction(usr.UserName,usr.UserHash)
 	
-	scanner, prepErr := mydb.Prepare("SELECT UserName,ID FROM users WHERE UserHash=$1")
-	if prepErr != nil{
-		return prepErr,Details{}
-	}	
-	details := &Details{}
- 	if scanErr := scanner.QueryRow(cipherText).Scan(details.UserName,details.UserId); scanErr!=nil{
-     return scanErr,*details
-  }
-  err := scanner.Close()
-	if err != nil{
-		return err,Details{}
+	rows, scanErr := mydb.Query("SELECT * FROM users")
+	if scanErr != nil{
+		return scanErr,nil
 	}
-    return nil, *details
+	user := &User{}
+	
+	if err :=rows.Err(); err != nil{
+		return err,nil
+	}
+   
+	for rows.Next(){	  
+		rows.Scan(&user.UserID,&user.UserName,&user.UserHash)
+	    Users = append(Users, *user)		        		
+	}
+ 		
+    return nil, Users
 	
 }

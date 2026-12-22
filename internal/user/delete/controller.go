@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func Handler()http.Handler{
+func DELETE()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 	   //create an instance of User struct
 	   usr := &User{}
@@ -17,7 +17,7 @@ func Handler()http.Handler{
        return 
        }
        //parse to the db user credentials
-      err, result := usr.Delete()
+      err, result := usr.DATABASE()
       if err != nil{
       log.Println(err)
       http.Error(w,http.StatusText(http.StatusInternalServerError),http.StatusInternalServerError)
