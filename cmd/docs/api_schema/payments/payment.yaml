@@ -1,0 +1,8 @@
+#file: PaymentItem.yaml
+
+PaymentSchema:
+  type: object
+  required:
+    - product
+    - size
+    - 
