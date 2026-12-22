@@ -13,6 +13,7 @@ type OrderItem struct{
 	Quantity int
 }
 
-func (order *OrderItem)UpdateOrder()(sql.Result,error){
+//Database endpoint 
+func (order *OrderItem)DATABASE()(sql.Result,error){
 	
 }

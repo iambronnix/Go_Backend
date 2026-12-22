@@ -9,8 +9,8 @@ import (
 
 var buf bytes.Buffer
 
-// Handler
-func CreateHandler()http.Handler{
+// post order
+func POST()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		//create an instance of CreateOrder{}
 		order := &CreateOrder{}
@@ -21,7 +21,7 @@ func CreateHandler()http.Handler{
 		}
         
 		//implement db
-		result, err := order.InsertOrder()
+		result, err := order.DATABASE()
 		if err != nil{
 			http.Error(w,"Internal Server Error",http.StatusInternalServerError)
 			return 

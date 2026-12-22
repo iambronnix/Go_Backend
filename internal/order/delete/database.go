@@ -13,7 +13,8 @@ type OrderItem struct{
 }
 
 
-//cancel an existing order
-func (ordr *OrderItem)CancelOrder()(sql.Result,error){
+//Database endpoint
+//implements OrderItem
+func (ordr *OrderItem)DATABASE()(sql.Result,error){
 	
 }

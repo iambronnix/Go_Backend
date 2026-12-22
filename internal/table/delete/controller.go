@@ -5,13 +5,14 @@ import (
 	"net/http"
 )
 
-func Handler()http.Handler{
+//delete table from db
+func DELETE()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
 
 		//if "true" param is parsed then proceed to DeleteTable
 		if r.URL.RawQuery == "true"{
-			err, result := Delete()
+			err, result := DATABASE()
 			if err != nil{
 				log.Println(err)
 				http.Error(w,http.StatusText(http.StatusInternalServerError),http.StatusInternalServerError)

@@ -1,4 +1,4 @@
-package payment
+package update
 
 import (
 	"database/sql"
@@ -10,8 +10,8 @@ type Handlers struct{
 	db *sql.DB
 }
 
-//update payments here
-func Payment()http.Handler{
+//update payment
+func UPDATE()http.Handler{
 	_ = &Handlers{}
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

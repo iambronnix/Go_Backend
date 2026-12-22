@@ -7,8 +7,8 @@ import (
 	"net/http"
 )
 
-//create a Payment
-func Payments()http.Handler{
+//post payment 
+func POST()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		//handle payment POST logic here
 		// persist db operations here

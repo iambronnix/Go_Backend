@@ -5,7 +5,8 @@ import (
 	"database/sql"
 )
 
-func NewTable()(error, sql.Result){//changed oids
+//database endpoint 
+func DATABASE()(error, sql.Result){//changed oids
 	mydb, err := db.Config()
 	if err != nil {
 		return err, nil

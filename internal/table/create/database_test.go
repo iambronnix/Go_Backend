@@ -16,7 +16,7 @@ func TestNewTable(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, got2 := create.NewTable()
+			got, got2 := create.DATABASE()
 			// TODO: update the condition below to compare got with tt.want.
 			if true {
 				t.Errorf("NewTable() = %v, want %v", got, tt.want)

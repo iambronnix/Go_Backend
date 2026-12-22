@@ -8,19 +8,18 @@ import (
 
 
 
-func CancelHandler()http.Handler{
-
+func DELETE()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		order := &OrderItem{}
 
-		//unmarshall order
+//unmarshall order
         if err := json.NewDecoder(r.Body).Decode(order);err != nil{
         http.Error(w,"Internal Server Error",http.StatusInternalServerError)
         return 
         }
         
-   //implement db
-   result, err := order.CancelOrder()	 
+//implement db
+   result, err := order.DATABASE()
   if err != nil{
   http.Error(w,"Internal Server Error",http.StatusInternalServerError)
   return 

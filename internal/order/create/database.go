@@ -16,8 +16,8 @@ type CreateOrder struct{
 	order []OrderItem
 }
 
-//add new order into the db
-func (ord *CreateOrder)InsertOrder()(sql.Result,error){
+//Database enpoint
+func (ord *CreateOrder)DATABASE()(sql.Result,error){
 	
 }
 

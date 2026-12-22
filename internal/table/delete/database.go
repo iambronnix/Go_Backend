@@ -5,7 +5,8 @@ import (
 	db "backend/internal/common"
 )
 
-func Delete()(error,sql.Result){
+//database endpoint
+func DATABASE()(error,sql.Result){
 	mydb, err := db.Config()
 	if err != nil{
 		return err,nil

@@ -31,6 +31,6 @@ type GetOrder struct{
 	Order OrderItem
 }
 
-func RetrieveOrder()GetOrder{
+func DATABASE()GetOrder{
 	
 }

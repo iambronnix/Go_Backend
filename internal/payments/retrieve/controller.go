@@ -1,9 +1,7 @@
-package payment
+package retrieve
 
 import (
-	"database/sql"
 	"encoding/json"
-	"fmt"
 	"net/http"
 )
 
@@ -20,17 +18,12 @@ type Order struct{
 	Status status
 }
 
-type Handlers struct{
-	db *sql.DB
-}
 
-//retrive a payment made
-func Payments()http.Handler{
+//retrive payment 
+func GET()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		//handle payments here
-		// persist the database here
-		param := r.URL.RawQuery
-		fmt.Println(param)
+		id := r.PathValue("id")
 
 		response := &Order{}
 		err := json.NewEncoder(w).Encode(response)

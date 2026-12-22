@@ -5,7 +5,8 @@ import (
 	db "backend/internal/common"
 )
 
-func DropTable()(error, sql.Result){
+//database endpoint
+func DATABASE()(error, sql.Result){
 	mydb, error := db.Config()
       if error != nil{
       return error, nil

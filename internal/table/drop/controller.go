@@ -6,11 +6,12 @@ import (
 	
 )
 
-func Handler()http.Handler{
+//drop table 
+func DROP()http.Handler{
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		
 		if r.URL.RawQuery =="true"{
-			err, result := DropTable()
+			err, result := DATABASE()
 			 if err != nil{
 					log.Println(err)
 					http.Error(w,http.StatusText(http.StatusInternalServerError),http.StatusInternalServerError)
